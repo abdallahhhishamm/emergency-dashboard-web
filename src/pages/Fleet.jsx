@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from "react";
+import { CarIcon, MedicalBagIcon, SolidFireIcon } from "../components/CustomIcons";
 import { createPortal } from "react-dom";
 import Navbar from "../components/Navbar";
 import Sidebar from "../components/Sidebar";
@@ -135,7 +136,7 @@ const Fleet = () => {
         bg: "bg-orange-500/10",
         border: "border-orange-500/20",
         accent: "bg-orange-600",
-        icon: <TruckIcon className={iconClass} />
+        icon: <CarIcon className={iconClass} />
       },
       "Police": {
         color: "text-blue-500",
@@ -149,7 +150,7 @@ const Fleet = () => {
         bg: "bg-green-500/10",
         border: "border-green-500/20",
         accent: "bg-green-600",
-        icon: <LifebuoyIcon className={iconClass} />
+        icon: <MedicalBagIcon className={iconClass} />
       }
     };
     return themes[type] || themes.Ambulance;
@@ -157,10 +158,10 @@ const Fleet = () => {
 
   const getStatusColor = (status) => {
     switch (status) {
-      case "Idle": return "text-green-400 bg-green-400/10 border-green-400/20";
+      case "Idle": return "bg-green-100 text-green-700 border-green-300 dark:bg-green-400/10 dark:text-green-400 dark:border-green-400/20";
       case "En Route": return "text-yellow-400 bg-yellow-400/10 border-yellow-400/20";
       case "On Scene": return "text-red-500 bg-red-500/10 border-red-500/20";
-      default: return "text-gray-400 bg-gray-400/10 border-gray-400/20";
+      default: return "text-slate-700 dark:text-gray-400 bg-gray-400/10 border-gray-400/20";
     }
   };
 
@@ -169,58 +170,58 @@ const Fleet = () => {
       <Navbar />
       <div className="flex flex-1 overflow-hidden pt-2 pr-4 gap-2">
         <div className="hidden md:block h-full pl-4">
-          <div className="h-full bg-white/40 dark:bg-black/20 backdrop-blur-xs border border-white/50 dark:border-white/5 rounded-[2.5rem] overflow-hidden shadow-xl dark:shadow-2xl ml-5">
+          <div className="h-full bg-white/95 dark:bg-black/20 backdrop-blur-xs border border-slate-300 dark:border-white/5 rounded-[2.5rem] overflow-hidden shadow-xl dark:shadow-2xl ml-5">
             <Sidebar />
           </div>
         </div>
 
         <main className="flex-1 overflow-y-auto custom-scroll px-6 pb-10">
           <div className="flex justify-between items-center mb-6 pt-4">
-            <div className="bg-white/60 dark:bg-white/[0.02] border border-white/50 dark:border-white/10 pl-6 pr-12 py-3 rounded-2xl backdrop-blur-sm relative overflow-hidden shadow-sm dark:shadow-none">
+            <div className="bg-white dark:bg-white/[0.02] border border-slate-300 dark:border-white/10 pl-6 pr-12 py-3 rounded-2xl backdrop-blur-sm relative overflow-hidden shadow-sm dark:shadow-none">
               <div className="absolute top-0 left-0 w-1 h-full bg-blue-600"></div>
               <h1 className="text-[28px] font-black tracking-tighter uppercase leading-none text-slate-800 dark:text-white/90">
                 Fleet Management
               </h1>
             </div>
             <div className="flex gap-4">
-              <StatCard label="Total Units" value={stats.total} color="text-white" />
+              <StatCard label="Total Units" value={stats.total} color="text-slate-800 dark:text-white" />
               <StatCard label="Idle" value={stats.idle} color="text-green-400" />
               <StatCard label="En Route" value={stats.enRoute} color="text-yellow-400" />
               <StatCard label="On Scene" value={stats.onScene} color="text-red-500" />
             </div>
           </div>
 
-          <div className="bg-white/40 dark:bg-black/30 backdrop-blur-md border border-white/50 dark:border-white/10 p-3 rounded-[1.8rem] mb-6 flex flex-wrap items-center gap-4 shadow-sm dark:shadow-none">
-            <div className="flex bg-white/60 dark:bg-black/40 p-1.5 rounded-xl border border-white/50 dark:border-white/5 gap-1">
+          <div className="bg-white/95 dark:bg-black/30 backdrop-blur-md border border-slate-300 dark:border-white/10 p-3 rounded-[1.8rem] mb-6 flex flex-wrap items-center gap-4 shadow-sm dark:shadow-none">
+            <div className="flex bg-white dark:bg-black/40 p-1.5 rounded-xl border border-slate-300 dark:border-white/5 gap-1">
               {["All", "Ambulance", "Police", "Fire Truck"].map((opt) => (
                 <button
                   key={opt}
                   onClick={() => setFilter(opt)}
-                  className={`px-6 py-2 rounded-lg text-[10px] font-black uppercase transition-all ${filter === opt ? "bg-blue-600 text-white shadow-lg" : "text-gray-500 hover:bg-white/50 dark:hover:bg-white/5"}`}
+                  className={`px-6 py-2 rounded-lg text-[10px] font-black uppercase transition-all ${filter === opt ? "bg-blue-600 text-white shadow-lg" : "text-slate-800 dark:text-gray-400 hover:bg-white/50 dark:hover:bg-white/5"}`}
                 >
                   {opt}
                 </button>
               ))}
             </div>
-            <div className="flex bg-white/60 dark:bg-black/40 p-1.5 rounded-xl border border-white/50 dark:border-white/5 gap-1">
+            <div className="flex bg-white dark:bg-black/40 p-1.5 rounded-xl border border-slate-300 dark:border-white/5 gap-1">
               {["Idle", "En Route", "On Scene"].map((opt) => (
                 <button
                   key={opt}
                   onClick={() => setFilter(opt)}
-                  className={`px-4 py-2 rounded-lg text-[10px] font-black uppercase transition-all ${filter === opt ? "bg-slate-700 text-white shadow-lg" : "text-gray-500 hover:bg-white/50 dark:hover:bg-white/5"}`}
+                  className={`px-4 py-2 rounded-lg text-[10px] font-black uppercase transition-all ${filter === opt ? "bg-slate-700 text-white shadow-lg" : "text-slate-800 dark:text-gray-400 hover:bg-white/50 dark:hover:bg-white/5"}`}
                 >
                   {opt}
                 </button>
               ))}
             </div>
             <div className="relative flex-1 min-w-[200px] group">
-              <MagnifyingGlassIcon className="w-5 h-5 text-slate-600 absolute left-4 top-1/2 -translate-y-1/2" />
+              <MagnifyingGlassIcon className="w-5 h-5 text-slate-900 dark:text-gray-300 absolute left-4 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Search Unit ID or Location..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full bg-white/60 dark:bg-black/20 border border-white/50 dark:border-white/5 rounded-xl py-3 pl-12 pr-4 text-xs outline-none text-slate-800 dark:text-white transition-all focus:border-blue-500/50 focus:bg-white/80 dark:focus:bg-black/40"
+                className="w-full bg-white dark:bg-black/20 border border-slate-300 dark:border-white/5 rounded-xl py-3 pl-12 pr-4 text-xs outline-none text-slate-800 dark:text-white transition-all focus:border-blue-500/50 focus:bg-white/80 dark:focus:bg-black/40"
               />
             </div>
           </div>
@@ -231,7 +232,7 @@ const Fleet = () => {
               const statusColors = getStatusColor(unit.status);
               
               return (
-                <div key={unit.id} className="bg-white/40 dark:bg-black/20 backdrop-blur-3xl border border-white/50 dark:border-white/10 rounded-[2rem] p-6 shadow-xl dark:shadow-none hover:border-white/80 dark:hover:border-white/20 transition-all duration-300 relative overflow-hidden group">
+                <div key={unit.id} className="bg-white/95 dark:bg-black/20 backdrop-blur-3xl border border-slate-300 dark:border-white/10 rounded-[2rem] p-6 shadow-xl dark:shadow-none hover:border-white/80 dark:hover:border-white/20 transition-all duration-300 relative overflow-hidden group">
                   <div className={`absolute top-0 left-0 w-full h-1 ${theme.accent} opacity-50 group-hover:opacity-100 transition-opacity`}></div>
                   
                   <div className="flex justify-between items-start mb-6">
@@ -241,7 +242,7 @@ const Fleet = () => {
                       </div>
                       <div>
                         <h3 className="text-xl font-black text-slate-800 dark:text-white tracking-wide uppercase">{unit.id}</h3>
-                        <p className="text-[10px] uppercase font-bold tracking-widest text-slate-500">{unit.type}</p>
+                        <p className="text-[10px] uppercase font-bold tracking-widest text-slate-800 dark:text-gray-400">{unit.type}</p>
                       </div>
                     </div>
                     <div className={`px-3 py-1.5 rounded-lg border ${statusColors} text-[9px] font-black uppercase tracking-wider`}>
@@ -251,16 +252,16 @@ const Fleet = () => {
 
                   <div className="space-y-4 mb-6 bg-white/30 dark:bg-white/[0.02] p-4 rounded-2xl border border-white/40 dark:border-white/5">
                     <div className="flex items-center gap-3">
-                      <MapPinIcon className="w-4 h-4 text-slate-500" />
+                      <MapPinIcon className="w-4 h-4 text-slate-800 dark:text-gray-400" />
                       <div>
-                        <p className="text-[9px] uppercase font-bold text-slate-500">Current Location</p>
+                        <p className="text-[9px] uppercase font-bold text-slate-800 dark:text-gray-400">Current Location</p>
                         <p className="text-xs font-black text-slate-800 dark:text-white/90 truncate">{unit.location}</p>
                       </div>
                     </div>
                   </div>
 
                   <div className="flex items-center justify-between mt-auto">
-                    <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">
+                    <p className="text-[9px] font-bold text-slate-700 dark:text-slate-400 uppercase tracking-widest">
                       Updated: {unit.lastUpdated}
                     </p>
                     
@@ -272,7 +273,7 @@ const Fleet = () => {
                         Assign Incident
                       </button>
                     ) : (
-                      <button className="bg-white/60 dark:bg-white/10 hover:bg-white dark:hover:bg-white/20 border border-white/50 dark:border-white/10 px-4 py-2 rounded-xl text-[10px] font-black uppercase transition-all text-slate-800 dark:text-white shadow-sm dark:shadow-none">
+                      <button className="bg-white dark:bg-white/10 hover:bg-white dark:hover:bg-white/20 border border-slate-300 dark:border-white/10 px-4 py-2 rounded-xl text-[10px] font-black uppercase transition-all text-slate-800 dark:text-white shadow-sm dark:shadow-none">
                         View Details
                       </button>
                     )}
@@ -283,9 +284,9 @@ const Fleet = () => {
           </div>
           
           {filteredUnits.length === 0 && (
-            <div className="text-center py-20 bg-white/40 dark:bg-black/20 rounded-[2.5rem] border border-white/50 dark:border-white/5">
-              <TruckIcon className="w-16 h-16 mx-auto text-slate-400 mb-4 opacity-50" />
-              <p className="text-slate-500 font-bold uppercase tracking-widest">No units found matching your criteria</p>
+            <div className="text-center py-20 bg-white/95 dark:bg-black/20 rounded-[2.5rem] border border-slate-300 dark:border-white/5">
+              <CarIcon className="w-16 h-16 mx-auto text-slate-700 dark:text-slate-400 mb-4 opacity-50" />
+              <p className="text-slate-800 dark:text-gray-400 font-bold uppercase tracking-widest">No units found matching your criteria</p>
             </div>
           )}
 
@@ -299,10 +300,10 @@ const Fleet = () => {
             className="absolute inset-0 bg-black/60 backdrop-blur-md"
             onClick={() => setShowAssignModal(false)}
           ></div>
-          <div className="relative bg-white/80 dark:bg-[#0a0a0a]/90 border border-white/50 dark:border-white/10 w-full max-w-3xl rounded-[2.5rem] p-10 shadow-2xl flex flex-col max-h-[90vh]">
+          <div className="relative bg-white/80 dark:bg-[#0a0a0a]/90 border border-slate-300 dark:border-white/10 w-full max-w-3xl rounded-[2.5rem] p-10 shadow-2xl flex flex-col max-h-[90vh]">
             <div className="absolute top-0 left-0 w-full h-1 bg-blue-500"></div>
             
-            <div className="flex items-start gap-6 mb-8 border-b border-white/5 pb-6">
+            <div className="flex items-start gap-6 mb-8 border-b border-gray-200 dark:border-white/5 pb-6">
               <div className="p-4 rounded-[2rem] bg-blue-500/10 text-blue-500 border border-blue-500/20">
                 <ShieldExclamationIcon className="w-8 h-8" />
               </div>
@@ -319,24 +320,24 @@ const Fleet = () => {
             <div className="flex-1 overflow-y-auto custom-scroll pr-2 mb-6">
               {verifiedIncidents.length === 0 ? (
                 <div className="text-center py-12">
-                  <CheckBadgeIcon className="w-12 h-12 mx-auto text-slate-500 mb-4 opacity-50" />
-                  <p className="text-slate-400 font-bold uppercase tracking-widest text-sm">No verified unassigned incidents currently.</p>
+                  <CheckBadgeIcon className="w-12 h-12 mx-auto text-slate-800 dark:text-gray-400 mb-4 opacity-50" />
+                  <p className="text-slate-700 dark:text-slate-400 font-bold uppercase tracking-widest text-sm">No verified unassigned incidents currently.</p>
                 </div>
               ) : (
                 <div className="flex flex-col gap-3">
                   {verifiedIncidents.map(inc => (
-                    <div key={inc.id} className="flex justify-between items-center bg-white/40 dark:bg-white/[0.02] p-4 rounded-2xl border border-white/50 dark:border-white/5 hover:border-blue-500/50 transition-all group">
+                    <div key={inc.id} className="flex justify-between items-center bg-white/95 dark:bg-white/[0.02] p-4 rounded-2xl border border-slate-300 dark:border-white/5 hover:border-blue-500/50 transition-all group">
                       <div>
                         <div className="flex items-center gap-3 mb-1">
                           <span className="text-[10px] font-black text-yellow-500 uppercase tracking-widest bg-yellow-500/10 px-2 py-0.5 rounded-lg border border-yellow-500/20">
                             {inc.type || "Emergency"}
                           </span>
-                          <span className="text-[10px] font-bold text-slate-400 font-mono">#{inc.id}</span>
+                          <span className="text-[10px] font-bold text-slate-700 dark:text-slate-400 font-mono">#{inc.id}</span>
                         </div>
                         <p className="text-sm font-bold text-slate-800 dark:text-white/90">
                           {inc.description || "Verified incident requiring response"}
                         </p>
-                        <p className="text-[9px] text-slate-500 uppercase mt-2 tracking-widest">
+                        <p className="text-[9px] text-slate-800 dark:text-gray-400 uppercase mt-2 tracking-widest">
                           Location: {inc.latitude}, {inc.longitude}
                         </p>
                       </div>
@@ -353,10 +354,10 @@ const Fleet = () => {
               )}
             </div>
 
-            <div className="pt-6 border-t border-white/5 flex justify-end">
+            <div className="pt-6 border-t border-gray-200 dark:border-white/5 flex justify-end">
               <button
                 onClick={() => setShowAssignModal(false)}
-                className="px-8 py-3 bg-white/5 rounded-xl font-black text-[10px] text-gray-400 hover:text-white hover:bg-white/10 uppercase transition-all"
+                className="px-8 py-3 bg-gray-100 dark:bg-white/5 rounded-xl font-black text-[10px] text-slate-900 dark:text-gray-400 hover:text-slate-800 dark:hover:text-white hover:bg-gray-200 dark:hover:bg-white/10 uppercase transition-all"
               >
                 Cancel
               </button>
@@ -370,9 +371,9 @@ const Fleet = () => {
 };
 
 const StatCard = ({ label, value, color }) => (
-  <div className="bg-white/60 dark:bg-black/40 border border-white/50 dark:border-white/10 px-8 py-3 rounded-2xl text-center min-w-[110px]">
+  <div className="bg-white dark:bg-black/40 border border-slate-300 dark:border-white/10 px-8 py-3 rounded-2xl text-center min-w-[110px]">
     <span className={`block text-2xl font-black ${color}`}>{value}</span>
-    <span className="text-[9px] uppercase font-black text-gray-500 italic">
+    <span className="text-[9px] uppercase font-black text-slate-800 dark:text-gray-400 italic">
       {label}
     </span>
   </div>

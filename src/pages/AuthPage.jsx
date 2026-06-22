@@ -2,17 +2,21 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api/axios";
 import Swal from "sweetalert2";
+import { useTheme } from "../context/ThemeContext";
 import {
   UserIcon,
   LockClosedIcon,
   Cog8ToothIcon,
   PhoneIcon,
   EyeIcon,
-  EyeSlashIcon
+  EyeSlashIcon,
+  SunIcon,
+  MoonIcon
 } from "@heroicons/react/24/outline";
 
 const AuthPage = () => {
   const navigate = useNavigate();
+  const { theme, toggleTheme } = useTheme();
 
   // بيانات الدخول فقط (بناءً على طلبك بحذف التسجيل)
   const [loginData, setLoginData] = useState({
@@ -78,6 +82,24 @@ const AuthPage = () => {
             <span className="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse shadow-[0_0_8px_#dc2626]"></span>
             System Secured
           </div>
+          {/* Light / Dark Toggle */}
+          <button
+            onClick={toggleTheme}
+            title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+            className="flex items-center gap-2 px-4 py-2 rounded-full border border-white/50 dark:border-white/10 bg-white/40 dark:bg-black/40 hover:bg-white/70 dark:hover:bg-white/10 transition-all shadow-sm"
+          >
+            {theme === "dark" ? (
+              <>
+                <SunIcon className="w-5 h-5 text-yellow-400" />
+                <span className="text-[9px] font-black uppercase tracking-widest text-yellow-400 hidden sm:block">Light</span>
+              </>
+            ) : (
+              <>
+                <MoonIcon className="w-5 h-5 text-slate-600" />
+                <span className="text-[9px] font-black uppercase tracking-widest text-slate-600 hidden sm:block">Dark</span>
+              </>
+            )}
+          </button>
           <button className="text-slate-500 hover:text-slate-800 dark:hover:text-white transition-colors">
             <Cog8ToothIcon className="w-6 h-6" />
           </button>

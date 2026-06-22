@@ -12,7 +12,7 @@ const Map = () => {
   const fetchIncidents = async () => {
     try {
       const token = localStorage.getItem("token");
-      const response = await api.get("/api/v1/incidents", {
+      const response = await api.get("/api/v1/incidents/active", {
         headers: { Authorization: `Bearer ${token}` }
       });
       const data = response.data.data || response.data;
@@ -36,9 +36,9 @@ const Map = () => {
   return (
     <div className="h-screen w-full flex flex-col text-gray-900 dark:text-white overflow-hidden bg-transparent">
       <Navbar />
-      <div className="flex flex-1 overflow-hidden pt-2 pr-4 gap-2">
+      <div className="flex flex-1 overflow-hidden pt-2 pr-4 gap-6">
         <div className="hidden md:block h-full pl-4">
-          <div className="h-full bg-white/80 dark:bg-black/20 backdrop-blur-xs border border-gray-200 dark:border-white/5 rounded-[2.5rem] overflow-hidden ml-5 shadow-xl dark:shadow-none">
+          <div className="h-full bg-white/80 dark:bg-black/20 backdrop-blur-md border border-gray-200 dark:border-white/5 rounded-[2.5rem] overflow-hidden shadow-xl dark:shadow-2xl ml-5">
             <Sidebar />
           </div>
         </div>

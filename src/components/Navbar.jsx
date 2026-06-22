@@ -69,7 +69,7 @@ const Navbar = () => {
 
   return (
     <div className="pt-5 px-10 w-full flex justify-center relative z-[999]">
-      <header className="w-full max-w-[1750px] bg-white/60 dark:bg-[#0a0a0a]/30 backdrop-blur-xl border border-white/50 dark:border-white/5 rounded-sm p-4 shadow-xl dark:shadow-2xl relative">
+      <header className="w-full max-w-[1750px] bg-white/60 dark:bg-[#0a0a0a]/30 backdrop-blur-xl border border-white/50 dark:border-white/5 rounded-[2rem] p-4 shadow-xl dark:shadow-2xl relative">
         <div className="flex items-center justify-between px-2">
           {/* الجزء الشمال: اللوجو والاسم */}
           <Link

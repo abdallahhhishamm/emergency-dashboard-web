@@ -22,19 +22,21 @@ function App() {
 
   return (
     <Router>
-      <div className={`relative min-h-screen w-full selection:bg-red-500/30 ${theme === 'dark' ? 'dark text-white' : 'text-gray-900 bg-white/20'}`}>
+      <div className={`relative min-h-screen w-full selection:bg-red-500/30 transition-colors duration-500 ${theme === 'dark' ? 'dark text-white' : 'text-slate-900 bg-white/10 backdrop-blur-md'}`}>
         {/* الخلفية الثابتة */}
         <div
           className={`fixed inset-0 z-[-1] bg-cover bg-center bg-no-repeat transition-all duration-700 ${
-            theme === 'dark' ? 'opacity-60 brightness-180' : 'opacity-100 brightness-100'
+            theme === 'dark' ? 'opacity-60 brightness-180' : 'opacity-100 brightness-90'
           }`}
           style={{
             backgroundImage: `url(${theme === 'dark' ? backgroundImage : lightBackgroundImage})`,
             backgroundAttachment: "fixed"
           }}
         >
-          {theme === 'dark' && (
-            <div className="absolute inset-0 bg-black/50 shadow-[inset_0_0_150px_rgba(0,0,0,0.8)]"></div>
+          {theme === 'dark' ? (
+            <div className="absolute inset-0 bg-black/50 shadow-[inset_0_0_150px_rgba(0,0,0,0.8)] transition-opacity duration-500"></div>
+          ) : (
+            <div className="absolute inset-0 bg-black/5 shadow-[inset_0_0_150px_rgba(0,0,0,0.1)] transition-opacity duration-500"></div>
           )}
         </div>
 

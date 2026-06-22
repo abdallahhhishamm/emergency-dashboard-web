@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from "react";
+import { CarCrashIcon, MedicalBagIcon, SolidFireIcon } from "../components/CustomIcons";
 import Navbar from "../components/Navbar";
 import Sidebar from "../components/Sidebar";
 import LogDetailModal from "../components/LogDetailModal";
@@ -11,8 +12,9 @@ import {
   LifebuoyIcon,
   CheckBadgeIcon,
   MapPinIcon,
-  TruckIcon,
-  ClockIcon
+  ExclamationTriangleIcon,
+  HeartIcon,
+  InformationCircleIcon
 } from "@heroicons/react/24/outline";
 
 const Logs = () => {
@@ -92,31 +94,31 @@ const Logs = () => {
     const t = type?.toLowerCase() || "";
     if (t.includes("accident"))
       return {
-        icon: <TruckIcon className="w-5 h-5" />,
-        color: "text-red-500",
-        bg: "bg-red-500/10",
-        border: "border-red-500/20"
-      };
+        icon: <CarCrashIcon className="w-5 h-5" />,
+        color: "text-orange-600 dark:text-orange-400",
+        bg: "bg-orange-100 dark:bg-orange-500/15",
+        border: "border-orange-300 dark:border-orange-500/20",
+        hoverBg: "hover:bg-orange-50 dark:hover:bg-orange-500/10" };
     if (t.includes("fire"))
       return {
-        icon: <FireIcon className="w-5 h-5" />,
-        color: "text-orange-500",
-        bg: "bg-orange-500/10",
-        border: "border-orange-500/20"
-      };
+        icon: <SolidFireIcon className="w-5 h-5" />,
+        color: "text-red-600 dark:text-red-400",
+        bg: "bg-red-100 dark:bg-red-500/15",
+        border: "border-red-300 dark:border-red-500/20",
+        hoverBg: "hover:bg-red-50 dark:hover:bg-red-500/10" };
     if (t.includes("medical"))
       return {
-        icon: <LifebuoyIcon className="w-5 h-5" />,
-        color: "text-blue-500",
-        bg: "bg-blue-500/10",
-        border: "border-blue-500/20"
-      };
+        icon: <MedicalBagIcon className="w-5 h-5" />,
+        color: "text-blue-600 dark:text-blue-400",
+        bg: "bg-blue-100 dark:bg-blue-500/15",
+        border: "border-blue-300 dark:border-blue-500/20",
+        hoverBg: "hover:bg-blue-50 dark:hover:bg-blue-500/10" };
     return {
-      icon: <VideoCameraIcon className="w-5 h-5" />,
-      color: "text-gray-400",
-      bg: "bg-gray-400/10",
-      border: "border-gray-400/20"
-    };
+      icon: <InformationCircleIcon className="w-5 h-5" />,
+      color: "text-slate-600 dark:text-gray-400",
+      bg: "bg-slate-100 dark:bg-gray-400/10",
+      border: "border-slate-300 dark:border-gray-400/20",
+      hoverBg: "hover:bg-slate-50 dark:hover:bg-white/5" };
   };
 
   const filteredLogs = logsData.filter(
@@ -130,14 +132,14 @@ const Logs = () => {
       <Navbar />
       <div className="flex flex-1 overflow-hidden pt-2 pr-4 gap-2">
         <div className="hidden md:block h-full pl-4">
-          <div className="h-full bg-white/40 dark:bg-black/20 backdrop-blur-xs border border-white/50 dark:border-white/5 rounded-[2.5rem] overflow-hidden ml-5 shadow-xl dark:shadow-none">
+          <div className="h-full bg-white/95 dark:bg-black/20 backdrop-blur-xs border border-slate-300 dark:border-white/5 rounded-[2.5rem] overflow-hidden ml-5 shadow-xl dark:shadow-none">
             <Sidebar />
           </div>
         </div>
 
         <main className="flex-1 overflow-y-auto custom-scroll px-8 pb-10">
           <div className="flex justify-between items-center mb-8 pt-6">
-            <div className="bg-white/60 dark:bg-white/[0.02] border border-white/50 dark:border-white/10 pl-6 pr-12 py-4 rounded-2xl backdrop-blur-sm relative shadow-sm dark:shadow-none">
+            <div className="bg-white dark:bg-white/[0.02] border border-slate-300 dark:border-white/10 pl-6 pr-12 py-4 rounded-2xl backdrop-blur-sm relative shadow-sm dark:shadow-none">
               <div className="absolute top-0 left-0 w-1 h-full bg-red-600"></div>
               <h1 className="text-[32px] font-black tracking-tighter uppercase text-slate-800 dark:text-white/90 leading-none">
                 Detection Logs
@@ -146,31 +148,31 @@ const Logs = () => {
                 Live Sensor Data
               </span>
             </div>
-            <div className="bg-white/40 dark:bg-black/40 border border-white/50 dark:border-white/10 px-6 py-3 rounded-2xl flex flex-col items-center shadow-xl border-l-2 border-l-red-600">
+            <div className="bg-white/95 dark:bg-black/40 border border-slate-300 dark:border-white/10 px-6 py-3 rounded-2xl flex flex-col items-center shadow-xl border-l-2 border-l-red-600">
               <span className="text-2xl font-black text-red-500 animate-pulse">
                 {loading ? "..." : activeCount}
               </span>
-              <span className="text-[8px] font-black uppercase tracking-widest text-gray-500 text-center">
+              <span className="text-[8px] font-black uppercase tracking-widest text-slate-800 dark:text-gray-400 text-center">
                 Pending
               </span>
             </div>
           </div>
 
           <div className="relative mb-8 group">
-            <MagnifyingGlassIcon className="w-6 h-6 text-slate-600 absolute left-6 top-1/2 -translate-y-1/2 group-focus-within:text-blue-500 transition-colors" />
+            <MagnifyingGlassIcon className="w-6 h-6 text-slate-900 dark:text-gray-300 absolute left-6 top-1/2 -translate-y-1/2 group-focus-within:text-blue-500 transition-colors" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Filter incoming signals..."
-              className="w-full bg-white/60 dark:bg-black/20 border border-white/50 dark:border-white/10 rounded-[1.5rem] py-5 pl-16 text-slate-800 dark:text-white outline-none focus:border-blue-600/30 transition-all shadow-sm dark:shadow-none"
+              className="w-full bg-white dark:bg-black/20 border border-slate-300 dark:border-white/10 rounded-[1.5rem] py-5 pl-16 text-slate-800 dark:text-white outline-none focus:border-blue-600/30 transition-all shadow-sm dark:shadow-none"
             />
           </div>
 
-          <div className="bg-white/40 dark:bg-black/20 backdrop-blur-3xl border border-white/50 dark:border-white/10 rounded-[2.5rem] overflow-hidden shadow-xl dark:shadow-2xl">
+          <div className="bg-white/95 dark:bg-black/20 backdrop-blur-3xl border border-slate-300 dark:border-white/10 rounded-[2.5rem] overflow-hidden shadow-xl dark:shadow-2xl">
             <table className="w-full text-left">
               <thead>
-                <tr className="border-b border-white/50 dark:border-white/5 bg-white/60 dark:bg-white/[0.02] text-[10px] text-slate-500 font-black uppercase tracking-[0.3em]">
+                <tr className="border-b border-slate-300 dark:border-white/5 bg-white dark:bg-white/[0.02] text-[10px] text-slate-800 dark:text-gray-400 font-black uppercase tracking-[0.3em]">
                   <th className="px-10 py-6 italic">Signal/Type</th>
                   <th className="px-8 py-6 text-center italic">Source</th>
                   <th className="px-8 py-6 text-center italic">Location</th>
@@ -179,12 +181,12 @@ const Logs = () => {
                   <th className="px-10 py-6 text-center italic">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-dashed divide-slate-300 dark:divide-white/10">
                 {loading && logsData.length === 0 ? (
                   <tr>
                     <td
                       colSpan="6"
-                      className="py-20 text-center text-xs uppercase tracking-widest text-gray-500 animate-pulse italic"
+                      className="py-20 text-center text-xs uppercase tracking-widest text-slate-900 dark:text-slate-800 dark:text-gray-400 animate-pulse italic"
                     >
                       Scanning Network Assets...
                     </td>
@@ -193,7 +195,7 @@ const Logs = () => {
                   <tr>
                     <td
                       colSpan="6"
-                      className="py-20 text-center text-xs uppercase tracking-widest text-gray-400 italic"
+                      className="py-20 text-center text-xs uppercase tracking-widest text-slate-900 dark:text-gray-400 italic"
                     >
                       No Active Signals Detected
                     </td>
@@ -204,7 +206,7 @@ const Logs = () => {
                     return (
                       <tr
                         key={log.id}
-                        className="hover:bg-white/60 dark:hover:bg-white/[0.02] transition-all group"
+                        className={`${style.hoverBg} hover:shadow-md transition-all duration-200 group cursor-pointer`}
                       >
                         <td className="px-10 py-8">
                           <div className="flex items-center gap-4">
@@ -225,19 +227,19 @@ const Logs = () => {
                         </td>
                         <td className="px-8 py-8 text-center">
                           <div className="flex justify-center items-center">
-                            <span className="text-[9px] font-black px-3 py-1.5 rounded-full border tracking-widest uppercase text-center flex items-center justify-center min-w-[100px] bg-cyan-600/10 text-cyan-400 border-cyan-500/20">
+                            <span className="text-[9px] font-black px-3 py-1.5 rounded-full border tracking-widest uppercase text-center flex items-center justify-center min-w-[100px] bg-cyan-100 text-cyan-800 border-cyan-300 dark:bg-cyan-600/10 dark:text-cyan-400 dark:border-cyan-500/20">
                               AI Camera
                             </span>
                           </div>
                         </td>
-                        <td className="px-8 py-8 text-center text-gray-400 font-bold italic">
+                        <td className="px-8 py-8 text-center text-slate-900 dark:text-gray-400 font-bold italic">
                           <div className="flex items-center justify-center gap-2">
-                            <MapPinIcon className="w-4 h-4 text-white/20" />
+                            <MapPinIcon className="w-4 h-4 text-slate-800 dark:text-white/20" />
                             {log.latitude?.toFixed(2) || "0.00"},{" "}
                             {log.longitude?.toFixed(2) || "0.00"}
                           </div>
                         </td>
-                        <td className="px-8 py-8 text-center text-gray-400 font-mono text-sm">
+                        <td className="px-8 py-8 text-center text-slate-900 dark:text-gray-400 font-mono text-sm">
                           {new Date(
                             log.created_at || Date.now()
                           ).toLocaleTimeString([], {
@@ -259,7 +261,7 @@ const Logs = () => {
                                 setSelectedLog(log);
                                 setShowModal(true);
                               }}
-                              className="bg-white/60 dark:bg-white/5 hover:bg-white/80 dark:hover:bg-white/10 border border-white/50 dark:border-white/10 px-6 py-2.5 rounded-xl text-[10px] font-black uppercase transition-all"
+                              className="bg-white dark:bg-white/5 hover:bg-white/80 dark:hover:bg-white/10 border border-slate-300 dark:border-white/10 px-6 py-2.5 rounded-xl text-[10px] font-black uppercase transition-all"
                             >
                               Analyze
                             </button>
@@ -297,12 +299,12 @@ const Logs = () => {
 const ConfidenceBar = ({ value }) => (
   <div className="w-full max-w-[120px] inline-block">
     <div className="flex justify-between text-[10px] font-black uppercase mb-1.5 px-0.5 tracking-tighter">
-      <span className="text-slate-600 italic">AI Confidence</span>
+      <span className="text-slate-900 dark:text-gray-300 italic">AI Confidence</span>
       <span className={value >= 80 ? "text-green-500" : "text-yellow-500"}>
         {Math.round(value)}%
       </span>
     </div>
-    <div className="h-1 w-full bg-white/5 rounded-full overflow-hidden border border-white/5">
+    <div className="h-1 w-full bg-gray-200 dark:bg-white/5 rounded-full overflow-hidden border border-gray-200 dark:border-white/5">
       <div
         className={`h-full ${value >= 80 ? "bg-green-600" : "bg-yellow-600"} transition-all duration-1000`}
         style={{ width: `${value}%` }}
